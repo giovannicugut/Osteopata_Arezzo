@@ -1,0 +1,20 @@
+/* Video a scorrimento della homepage. Non modificare senza chiederlo a Giovanni. */
+/* ---------- video a scorrimento (invariato da v4) ---------- */
+.storia{height:1700vh;position:relative}
+.scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--terra)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.testo{position:absolute;left:5vw;top:50%;width:min(30vw,420px);opacity:0;transform:translateY(-50%);pointer-events:none}
+.testo h1,.testo h2{font-size:clamp(2rem,3.9vw,3.9rem);line-height:1.05;margin-bottom:18px}
+.testo p{font-size:clamp(1rem,1.15vw,1.15rem);max-width:32ch}
+.testo .btn{margin-top:24px;pointer-events:auto}
+.testo.scheda{background:rgba(250,243,235,.92);padding:28px;border-radius:18px;top:auto;bottom:6vh;transform:none;width:min(34vw,440px)}
+.testo.scheda h2{font-size:clamp(1.6rem,2.6vw,2.6rem)}
+.scorri{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:.8rem;letter-spacing:.04em}
+
+@media (max-aspect-ratio:1/1){
+  .testo,.testo.scheda{left:6vw;right:6vw;width:auto;top:auto;bottom:7vh;transform:none;background:none;padding:0}
+  .testo.scheda{background:none;padding:0}
+  .testo.scuro-m{left:0;right:0;bottom:0;padding:38vh 6vw 8vh;color:var(--avorio);border-radius:0;
+    background:linear-gradient(to top,rgba(42,30,25,.88) 0%,rgba(42,30,25,.6) 45%,rgba(42,30,25,0) 100%)}
+  .scorri{bottom:10px}
+}
