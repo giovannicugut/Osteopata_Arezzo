@@ -52,7 +52,9 @@
   // sui primi fotogrammi, mai fino alla prima scheda) e la scritta dice «Scorri per animare»:
   // così si capisce subito che non è una foto ferma. Si ripete ogni 5 s, al massimo 3 volte.
   const ANTE_FINO = .028, ANTE_DURATA = 2200, ANTE_PAUSA = 5000, ANTE_VOLTE = 3;
-  let anteAttiva = verticale() && !riduci && scrollY < 5, anteInizio = 0, anteVolte = 0;
+  // 7/12 sera: spenta su richiesta di Giovanni (la partenza da sola confondeva). Per riaccenderla: ANTE_ACCESA = true.
+  const ANTE_ACCESA = false;
+  let anteAttiva = ANTE_ACCESA && verticale() && !riduci && scrollY < 5, anteInizio = 0, anteVolte = 0;
   const fermaAnteprima = () => { if (!anteAttiva) return; anteAttiva = false; scorri(); scorriStabile(); };
   addEventListener('touchstart', fermaAnteprima, {passive: true});
   addEventListener('wheel', fermaAnteprima, {passive: true});
