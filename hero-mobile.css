@@ -3,8 +3,8 @@
    Tutto solo in verticale: su schermo largo non cambia nulla. */
 .guida{display:none}
 @media (max-aspect-ratio:1/1){
-  /* corsa del video più corta: ogni passata del dito fa avanzare di più il video (era 1700vh, poi 1150vh) */
-  .storia{height:950vh}
+  /* corsa del video più corta: ogni passata del dito fa avanzare di più il video (era 1700vh, poi 1150vh, poi 950vh; 7/12 sera 600vh) */
+  .storia{height:600vh}
   /* niente spazio bianco sotto quando il browser nasconde la barra dell'indirizzo (7/12):
      la scena è alta come lo schermo SENZA barre (lvh); quando la barra è visibile la parte bassa
      resta sotto la barra, quindi scritte e schede in basso si alzano di quel tanto (--sotto-barra) */

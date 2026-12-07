@@ -1,0 +1,66 @@
+/* Hero su smartphone (7/12): aggiunte sopra hero.css e stile.css, che restano invariati.
+   H1 più elegante, schede più piccole, guida «Scorri» fissa con barra di avanzamento.
+   Tutto solo in verticale: su schermo largo non cambia nulla. */
+.guida{display:none}
+@media (max-aspect-ratio:1/1){
+  /* corsa del video più corta: ogni passata del dito fa avanzare di più il video (era 1700vh, poi 1150vh) */
+  .storia{height:950vh}
+  /* niente spazio bianco sotto quando il browser nasconde la barra dell'indirizzo (7/12):
+     la scena è alta come lo schermo SENZA barre (lvh); quando la barra è visibile la parte bassa
+     resta sotto la barra, quindi scritte e schede in basso si alzano di quel tanto (--sotto-barra) */
+  .scena{--sotto-barra:0px;height:100lvh}
+  @supports (height:100lvh){.scena{--sotto-barra:calc(100lvh - 100svh)}}
+
+  /* ---- H1 ---- */
+  .storia .scena .testo h1.seo{font-family:Fraunces,Georgia,serif;text-transform:none;letter-spacing:-.01em;
+    font-size:clamp(2.2rem,10.5vw,2.8rem);font-weight:400;line-height:1.02;color:#2B1F1A;
+    text-shadow:0 0 26px rgba(247,239,228,.9),0 0 10px rgba(247,239,228,.7)}
+  .seo .h1-a,.seo .h1-b{display:block}
+  .seo .h1-b{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;
+    font-style:italic;font-size:.62em;color:var(--accento-scuro)}
+  .seo .h1-b::before,.seo .h1-b::after{content:"";width:30px;height:1px;background:currentColor;opacity:.5}
+  /* alone chiaro morbido dietro il titolo, per staccarlo dalla colonna */
+  .scena .apertura .testo.titolo-seo h1.seo{position:relative;z-index:0;padding:14px 8px}
+  .scena .apertura .testo.titolo-seo h1.seo::before{content:"";position:absolute;inset:-18px -28px;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(247,239,228,.62),rgba(247,239,228,.32) 60%,rgba(247,239,228,0));
+    animation:h1-entra 1400ms var(--ease-out) both}
+  .scena .apertura .testo.titolo-seo{padding-top:6vh}
+  /* comparsa lenta all'apertura */
+  .seo .h1-a,.seo .h1-b{animation:h1-entra 1400ms var(--ease-out) both}
+  .seo .h1-b{animation-delay:350ms}
+  @keyframes h1-entra{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+  /* ---- schede più piccole ---- */
+  .scena .testo,.scena .testo.scheda,.scena .testo.scuro-m{left:9vw;right:9vw;bottom:calc(96px + env(safe-area-inset-bottom) + var(--sotto-barra));
+    padding:14px 16px 16px;border-radius:18px}
+  .scena .apertura .testo:not(.titolo-seo){margin:0 9vw}
+  .apertura{padding-bottom:calc(96px + env(safe-area-inset-bottom) + var(--sotto-barra))}
+  .scena .icona{width:28px;height:28px;margin-bottom:8px}
+  .storia .scena .testo h1:not(.seo),.storia .scena .testo h2{font-size:clamp(1.25rem,5.6vw,1.5rem)}
+  .scena .testo h2::after{width:28px;margin:9px auto}
+  .scena .testo p{font-size:.92rem;line-height:1.45}
+  .scena .testo .btn{margin-top:12px;padding:10px 22px;font-size:.92rem}
+
+  /* ---- vecchio «Scorri» sostituito dalla guida ---- */
+  .storia .scorri{display:none}
+
+  /* ---- guida (7/12 pomeriggio): scritta grande in una pillola in basso + barra verticale a sinistra ---- */
+  .guida{display:block;position:absolute;inset:0;pointer-events:none;color:#2B1F1A;transition:opacity 300ms ease}
+  .guida-pillola{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom) + var(--sotto-barra));transform:translateX(-50%);
+    display:flex;align-items:center;gap:10px;padding:11px 20px 11px 16px;border-radius:99px;white-space:nowrap;
+    background:rgba(247,239,228,.92);box-shadow:0 6px 24px rgba(43,31,26,.18),0 0 0 1px rgba(43,31,26,.08);
+    font-size:1.12rem;font-weight:700;letter-spacing:.04em;line-height:1}
+  .guida-freccia{display:block;width:26px;height:26px;color:var(--accento);animation:scendi 1.4s var(--ease-out) infinite}
+  .guida-freccia svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  /* barra verticale sul lato sinistro: si riempie dall'alto verso il basso */
+  .guida-barra{position:absolute;left:12px;top:24vh;height:46vh;width:10px;border-radius:99px;overflow:hidden;
+    background:rgba(247,239,228,.82);box-shadow:0 0 0 1px rgba(43,31,26,.14),0 2px 10px rgba(43,31,26,.12)}
+  .guida-barra i{display:block;width:100%;height:100%;background:var(--accento);border-radius:inherit;transform-origin:top;transform:scaleY(0)}
+  /* fermo da un po' a metà video: la pillola pulsa per ricordare di continuare */
+  .guida.ferma .guida-pillola{animation:guida-pulsa 1.6s var(--ease-out) infinite}
+  @keyframes guida-pulsa{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
+  .guida.finita{opacity:0}
+}
+@media (max-aspect-ratio:1/1) and (prefers-reduced-motion:reduce){
+  .seo .h1-a,.seo .h1-b,.guida-freccia,.guida.ferma .guida-pillola{animation:none}
+}
