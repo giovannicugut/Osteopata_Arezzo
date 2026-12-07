@@ -1,0 +1,84 @@
+// Hero su smartphone (7/12): aggiunte sopra hero.js, che resta invariato.
+// - mostra solo i fotogrammi nitidi (salta quelli sfocati o doppi delle giunzioni)
+// - quando lo scorrimento si ferma, il video si posa sul fotogramma nitido più vicino
+// - guida «Scorri» sempre presente con barra di avanzamento dell'animazione
+// Agisce solo in verticale (modo 'alto'); su schermo largo non cambia nulla.
+(() => {
+  // fotogrammi da mostrare (indice originale -> indice mostrato), calcolati con la nitidezza di ogni frame
+  const MAPPA = [0,1,2,2,5,5,5,8,8,8,10,11,11,14,14,14,17,17,17,19,20,21,22,22,25,25,25,25,29,29,30,31,31,31,36,36,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,85,85,90,90,90,91,91,91,95,95,96,96,96,101,101,101,102,103,103,103,107,107,108,108,108,113,113,113,114,115,115,115,119,119,120,120,120,125,125,125,126,127,127,127,131,131,132,132,132,137,137,137,138,138,138,143,143,143,144,144,144,149,149,149,150,151,152,153,154,155,156,157,157,157,161,161,162,163,164,165,166,167,168,169,170,171,172,172,175,175,175,178,178,178,181,181,181,184,184,184,187,187,187,190,190,190,190,194,194,195,195,198,198,198,201,201,201,201,206,206,206,207,208,209,210,211,212,213,214,215,215,218,218,218,218,222,222,222,225,225,225,228,228,228,230,230,233,233,233,236,236,236,238,238,241,241,241,241,246,246,246,246,249,249,249,249,254,254,254,254,257,257,257,260,260,260,262,263,264,265,266,267,268,269,270,271,272,273,274,274,274,279,279,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332];
+  // fotogrammi molto nitidi su cui il video si posa quando ti fermi
+  const NITIDI = [0,1,10,11,20,21,30,31,37,38,39,40,41,42,43,44,45,46,47,48,49,51,56,58,60,63,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,90,96,102,108,113,114,120,125,126,131,132,137,143,149,150,151,152,153,154,155,156,161,162,163,164,165,166,167,198,210,211,212,213,214,222,241,246,249,257,262,267,268,270,272,273,274,283,284,287,288,291,292,294,295,296,297,298,299,301,302,303,306,310,311,312,313,314,315,316,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332];
+  const verticale = () => modo === 'alto';
+
+  const disegnaOriginale = disegna;
+  disegna = i => disegnaOriginale(verticale() && MAPPA[i] !== undefined ? MAPPA[i] : i);
+
+  // ---- posa sul fotogramma nitido quando lo scorrimento si ferma ----
+  let tocco = false, attesa = 0, ultimoMoto = performance.now();
+  function posa() {
+    if (tocco || !verticale() || riduci) return;
+    if (obiettivo <= 0 || obiettivo >= 1) return;
+    const n = img.length - 1, i = obiettivo * n;
+    let best = NITIDI[0];
+    for (const j of NITIDI) if (Math.abs(j - i) < Math.abs(best - i)) best = j;
+    if (Math.abs(best - i) <= 14) obiettivo = best / n;
+  }
+  const programma = () => { ultimoMoto = performance.now(); clearTimeout(attesa); attesa = setTimeout(posa, 160); };
+  addEventListener('scroll', programma, {passive: true});
+  addEventListener('touchstart', () => { tocco = true; clearTimeout(attesa); }, {passive: true});
+  addEventListener('touchend', () => { tocco = false; programma(); }, {passive: true});
+
+  // ---- guida «Scorri» + barra di avanzamento (7/12 pomeriggio: barra verticale a sinistra, scritta grande) ----
+  const scena = document.querySelector('.scena');
+  const guida = document.createElement('div');
+  guida.className = 'guida';
+  guida.setAttribute('aria-hidden', 'true');
+  guida.innerHTML = '<span class="guida-pillola"><span class="guida-freccia"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>'
+    + '<span class="guida-testo">Scorri</span></span>'
+    + '<span class="guida-barra"><i></i></span>';
+  scena.appendChild(guida);
+  const testo = guida.querySelector('.guida-testo'), riempi = guida.querySelector('.guida-barra i');
+  let ultimoTesto = '';
+
+  // ---- anteprima automatica all'apertura ----
+  // Finché la persona non tocca lo schermo, il video si muove da solo per un attimo (avanti e indietro
+  // sui primi fotogrammi, mai fino alla prima scheda) e la scritta dice «Scorri per animare»:
+  // così si capisce subito che non è una foto ferma. Si ripete ogni 5 s, al massimo 3 volte.
+  const ANTE_FINO = .028, ANTE_DURATA = 2200, ANTE_PAUSA = 5000, ANTE_VOLTE = 3;
+  let anteAttiva = verticale() && !riduci && scrollY < 5, anteInizio = 0, anteVolte = 0;
+  const fermaAnteprima = () => { if (!anteAttiva) return; anteAttiva = false; scorri(); };
+  addEventListener('touchstart', fermaAnteprima, {passive: true});
+  addEventListener('wheel', fermaAnteprima, {passive: true});
+  addEventListener('keydown', fermaAnteprima);
+  addEventListener('scroll', () => { if (scrollY > 5) fermaAnteprima(); }, {passive: true});
+  // parte quando i primi fotogrammi sono pronti (al massimo dopo 1,5 s)
+  const primiPronti = () => img.slice(0, 12).every(im => im.complete && im.naturalWidth);
+  const avvio = performance.now();
+  function anteprima(t) {
+    if (!anteAttiva || !verticale()) return;
+    if (!anteInizio) { if (primiPronti() || t - avvio > 1500) anteInizio = t + 700; }
+    else if (t >= anteInizio) {
+      const k = (t - anteInizio) / ANTE_DURATA;
+      if (k >= 1) { obiettivo = 0; anteVolte++; anteInizio = anteVolte < ANTE_VOLTE ? t + ANTE_PAUSA : Infinity; }
+      else obiettivo = ANTE_FINO * Math.sin(Math.PI * k) ** 2;
+    }
+    requestAnimationFrame(anteprima);
+  }
+  if (anteAttiva) requestAnimationFrame(anteprima);
+
+  function aggiorna() {
+    if (verticale()) {
+      // risposta più pronta al dito: hero.js avvicina «corrente» a «obiettivo» dell'8% per fotogramma, qui un altro 6%
+      if (!riduci && !anteAttiva) corrente += (obiettivo - corrente) * .06;
+      const p = Math.max(0, Math.min(1, corrente));
+      riempi.style.transform = `scaleY(${p})`;
+      const fermo = performance.now() - ultimoMoto > 1400;
+      const t = anteAttiva || p < .03 ? 'Scorri per animare' : 'Continua a scorrere';
+      if (t !== ultimoTesto) { testo.textContent = t; ultimoTesto = t; }
+      guida.classList.toggle('ferma', fermo && p > .03 && p < .97);
+      guida.classList.toggle('finita', p >= .975);
+    }
+    requestAnimationFrame(aggiorna);
+  }
+  aggiorna();
+})();

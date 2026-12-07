@@ -1,6 +1,7 @@
 // Hero su smartphone (7/12): aggiunte sopra hero.js, che resta invariato.
 // - mostra solo i fotogrammi nitidi (salta quelli sfocati o doppi delle giunzioni)
-// - quando lo scorrimento si ferma, il video si posa sul fotogramma nitido più vicino
+// - (spenta 7/12 sera) posa sul fotogramma nitido più vicino quando lo scorrimento si ferma
+// - avanzamento misurato sull'altezza fissa della scena: la barra dell'indirizzo non sposta più il video
 // - guida «Scorri» sempre presente con barra di avanzamento dell'animazione
 // Agisce solo in verticale (modo 'alto'); su schermo largo non cambia nulla.
 (() => {
@@ -15,8 +16,11 @@
 
   // ---- posa sul fotogramma nitido quando lo scorrimento si ferma ----
   let tocco = false, attesa = 0, ultimoMoto = performance.now();
+  // 7/12 sera: spenta su richiesta di Giovanni (dopo lo scroll il video tornava un po' indietro e confondeva).
+  // Per riaccenderla basta mettere POSA_ATTIVA = true.
+  const POSA_ATTIVA = false;
   function posa() {
-    if (tocco || !verticale() || riduci) return;
+    if (!POSA_ATTIVA || tocco || !verticale() || riduci) return;
     if (obiettivo <= 0 || obiettivo >= 1) return;
     const n = img.length - 1, i = obiettivo * n;
     let best = NITIDI[0];
@@ -46,7 +50,7 @@
   // così si capisce subito che non è una foto ferma. Si ripete ogni 5 s, al massimo 3 volte.
   const ANTE_FINO = .028, ANTE_DURATA = 2200, ANTE_PAUSA = 5000, ANTE_VOLTE = 3;
   let anteAttiva = verticale() && !riduci && scrollY < 5, anteInizio = 0, anteVolte = 0;
-  const fermaAnteprima = () => { if (!anteAttiva) return; anteAttiva = false; scorri(); };
+  const fermaAnteprima = () => { if (!anteAttiva) return; anteAttiva = false; scorri(); scorriStabile(); };
   addEventListener('touchstart', fermaAnteprima, {passive: true});
   addEventListener('wheel', fermaAnteprima, {passive: true});
   addEventListener('keydown', fermaAnteprima);
@@ -65,6 +69,21 @@
     requestAnimationFrame(anteprima);
   }
   if (anteAttiva) requestAnimationFrame(anteprima);
+
+  // ---- avanzamento stabile (7/12 sera) ----
+  // hero.js calcola l'avanzamento con innerHeight, che sul telefono cambia quando la barra dell'indirizzo
+  // compare o sparisce (spesso proprio quando il dito si ferma): il video saltava indietro di 1-3 fotogrammi.
+  // In verticale la scena è alta 100lvh e non cambia mai, quindi la corsa si misura su quella.
+  // Questi ascoltatori sono registrati dopo quelli di hero.js, quindi il loro valore è quello che vale.
+  const scenaFissa = document.querySelector('.scena');
+  function scorriStabile() {
+    if (!verticale()) return;
+    const corsa = storia.offsetHeight - scenaFissa.offsetHeight;
+    if (corsa > 0) obiettivo = Math.min(1, Math.max(0, -storia.getBoundingClientRect().top / corsa));
+  }
+  addEventListener('scroll', scorriStabile, {passive: true});
+  addEventListener('resize', scorriStabile);
+  scorriStabile();
 
   function aggiorna() {
     if (verticale()) {
