@@ -143,3 +143,84 @@ if (cookieBox) {
   if (giaScelto) attiva(giaScelto);
   else setTimeout(() => apri(false), 1000);
 }
+
+// ---------- recensioni: una alla volta, con frecce, puntini e scorrimento automatico (7/12) ----------
+document.querySelectorAll('.carosello').forEach(car => {
+  const binario = car.querySelector('.binario'), slide = [...binario.children], puntini = car.querySelector('.puntini');
+  if (!slide.length) return;
+  const vai = n => { n = (n + slide.length) % slide.length; binario.scrollTo({left: slide[n].offsetLeft - binario.offsetLeft, behavior: 'smooth'}); };
+  const attuale = () => Math.round(binario.scrollLeft / binario.clientWidth);
+  const bottoni = slide.map((_, n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Recensione ' + (n + 1));
+    b.addEventListener('click', () => { ferma(); vai(n); });
+    puntini.appendChild(b); return b;
+  });
+  const segna = () => { const a = attuale(); bottoni.forEach((b, n) => b.setAttribute('aria-current', n === a)); };
+  binario.addEventListener('scroll', () => requestAnimationFrame(segna), {passive: true}); segna();
+  car.querySelectorAll('.freccia-c').forEach(f => f.addEventListener('click', () => { ferma(); vai(attuale() + +f.dataset.dir); }));
+  // scorre da solo ogni 7 secondi finché la persona non tocca i comandi (non con «riduzione movimento»)
+  let timer = null;
+  const ferma = () => { clearInterval(timer); timer = null; };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([v]) => {
+      if (v.isIntersecting && timer === null) timer = setInterval(() => vai(attuale() + 1), 7000);
+      else if (!v.isIntersecting && timer) ferma();
+    }, {threshold: .4}).observe(car);
+    ['pointerdown', 'wheel', 'keydown'].forEach(e => binario.addEventListener(e, () => { ferma(); timer = 0; }, {passive: true}));
+  }
+});
+
+// ---------- PNEI: video di sfondo (7/12) ----------
+// parte solo quando la sezione è vicina, sceglie il file più leggero su smartphone,
+// e non parte con «riduzione movimento» o con il risparmio dati attivo (resta l'immagine ferma)
+document.querySelectorAll('.sfondo-video video').forEach(v => {
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if (fermo) return;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!v.src) v.src = innerWidth > 900 ? v.dataset.grande : v.dataset.piccolo;
+      v.play().catch(() => {});
+    } else v.pause();
+  }, {rootMargin: '200px 0px'}).observe(v);
+});
+
+// ---------- numeri che contano (7/12) ----------
+document.querySelectorAll('.conta').forEach(el => {
+  const fine = +el.dataset.a, dec = +(el.dataset.dec || 0);
+  const scrivi = x => el.textContent = x.toFixed(dec).replace('.', ',');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  scrivi(0);
+  new IntersectionObserver(([e], oss) => {
+    if (!e.isIntersecting) return;
+    oss.disconnect();
+    const t0 = performance.now(), durata = 1400;
+    const passo = t => { const k = Math.min(1, (t - t0) / durata), f = 1 - Math.pow(1 - k, 3); scrivi(fine * f); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }, {threshold: .6}).observe(el);
+});
+
+// ---------- guida «Scorri» + barra di avanzamento anche su schermo largo (7/12) ----------
+// La guida la crea hero-mobile.js e la aggiorna solo in verticale; qui la aggiorniamo in orizzontale,
+// identica: «Scorri» all'inizio, poi «Continua a scorrere», freccia sempre presente, sparisce a fine video.
+(() => {
+  if (typeof corrente === 'undefined') return;
+  const orizzontale = matchMedia('(min-aspect-ratio: 1/1)');
+  let guida = null, testo, riempi, ultimo = '', ultimoMoto = performance.now();
+  addEventListener('scroll', () => { ultimoMoto = performance.now(); }, {passive: true});
+  function aggiorna() {
+    if (orizzontale.matches) {
+      if (!guida) { guida = document.querySelector('.guida'); if (guida) { testo = guida.querySelector('.guida-testo'); riempi = guida.querySelector('.guida-barra i'); } }
+      if (guida) {
+        const p = Math.max(0, Math.min(1, corrente));
+        riempi.style.transform = `scaleX(${p})`;
+        const t = p < .03 ? 'Scorri' : 'Continua a scorrere';
+        if (t !== ultimo) { testo.textContent = t; ultimo = t; }
+        guida.classList.toggle('ferma', performance.now() - ultimoMoto > 1400 && p > .03 && p < .97);
+        guida.classList.toggle('finita', p >= .975);
+      }
+    }
+    requestAnimationFrame(aggiorna);
+  }
+  aggiorna();
+})();

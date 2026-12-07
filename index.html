@@ -10,6 +10,8 @@
 <link rel="preload" href="font/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 <link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="hero-mobile.css">
+<link rel="stylesheet" href="menu-mobile.css">
 <!-- Dati per Google: sede principale Arezzo, altri studi come "department". Aggiungere "url" quando il dominio è definitivo. -->
 <script type="application/ld+json">
 {
@@ -52,22 +54,23 @@
     <a href="#trattamenti">Trattamenti</a><a href="#visita">La prima visita</a><a href="#sedi">Studi</a><a href="#contatti">Contatti</a><a href="#chi-sono">Chi sono</a>
     <a class="btn" href="https://tidycal.com/seduta-osteopatica" target="_blank" rel="noopener">Prenota</a>
   </nav>
+  <button class="menu-apri" type="button" aria-expanded="false" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 </header>
 
 <!-- ===================== HERO: video a scorrimento (da rifinire, invariato da v4) ===================== -->
 <section class="storia" aria-label="Il percorso del trattamento">
   <div class="scena">
     <canvas aria-hidden="true"></canvas>
-    <!-- Apertura: H1 (su smartphone grande al centro, sparisce dopo 15 fotogrammi = 15/332 ≈ 0.045) + prima scheda -->
+    <!-- Apertura: H1 + prima scheda. Su smartphone (7/12) all'apertura si vede solo l'H1; la scheda compare appena si inizia a scorrere (0.035) -->
     <div class="apertura">
-    <div class="testo titolo-seo" data-da="0" data-a="0.13" data-mda="0" data-ma="0.045"><h1 class="seo">Osteopata e PNEI ad Arezzo</h1></div>
-    <div class="testo" data-da="0" data-a="0.13" data-mda="0" data-ma="0.12"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="4" width="10" height="5" rx="2"/><rect x="18.5" y="11" width="11" height="5" rx="2"/><rect x="18" y="18" width="12" height="5" rx="2"/><rect x="18" y="25" width="12" height="5" rx="2"/><rect x="18.5" y="32" width="11" height="5" rx="2"/><path d="M20 39h8l-2 5h-4z"/></svg><h2>Il tuo corpo racconta una storia.</h2><p>L’osteopatia ascolta i suoi segnali e ricerca l’equilibrio.</p><a class="btn" href="#contatti">Prenota una visita</a></div>
+    <div class="testo titolo-seo" data-da="0" data-a="0.13" data-mda="0" data-ma="0.05"><h1 class="seo"><span class="h1-a">Osteopata e PNEI</span> <span class="h1-b">ad Arezzo</span></h1></div>
+    <div class="testo" data-da="0" data-a="0.13" data-mda="0.035" data-ma="0.12"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="4" width="10" height="5" rx="2"/><rect x="18.5" y="11" width="11" height="5" rx="2"/><rect x="18" y="18" width="12" height="5" rx="2"/><rect x="18" y="25" width="12" height="5" rx="2"/><rect x="18.5" y="32" width="11" height="5" rx="2"/><path d="M20 39h8l-2 5h-4z"/></svg><h2>Il tuo corpo racconta una storia.</h2><p>L’osteopatia ascolta i suoi segnali e ricerca l’equilibrio.</p><a class="btn" href="#contatti">Prenota una visita</a></div>
     </div>
-    <div class="testo" data-da="0.22" data-a="0.37" data-mda="0.20" data-ma="0.34"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9"/><circle cx="17" cy="29" r="9"/><circle cx="31" cy="29" r="9"/></svg><h2>La colonna non lavora da sola.</h2><p>Ogni vertebra si muove insieme alle altre.</p></div>
-    <div class="testo scuro-m" data-mda="0.42" data-ma="0.56"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 37C14 25 23 14 37 11C34 23 25 34 11 37Z"/><path d="M15 33L33 15M19 34L35 18M13 29L29 13"/><path d="M6 42l5-5M37 11l5-5"/></svg><h2>Muscoli e fasce.</h2><p>La sostengono in ogni movimento.</p></div>
-    <div class="testo scheda scuro-m" data-da="0.45" data-a="0.60" data-mda="0.58" data-ma="0.72"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="7"/><path d="M10 42c0-8 6-14 14-14s14 6 14 14"/></svg><h2>Oltre il sintomo, la persona.</h2><p>La PNEI ci aiuta a comprendere le connessioni tra corpo e mente.</p></div>
-    <div class="testo scheda" data-da="0.66" data-a="0.81" data-mda="0.74" data-ma="0.87"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11c-5 6-5 16 0 23c5-7 5-17 0-23z"/><path d="M24 34c-7-1-12-7-13-15c7 1 12 6 13 15z"/><path d="M24 34c7-1 12-7 13-15c-7 1-12 6-13 15z"/><path d="M22 34c-7 2-14 0-18-6c5-1 9 0 13 2M26 34c7 2 14 0 18-6c-5-1-9 0-13 2"/><path d="M14 39h20"/></svg><h2>Il tempo per ritrovarti.</h2><p>Ascolto, attenzione e consapevolezza.</p></div>
-    <div class="testo scheda" data-da="0.86" data-a="1.01" data-mda="0.88" data-ma="1.01"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-2-4-8-3-8 1c0 4 8 9 8 9s8-5 8-9c0-4-6-5-8-1z"/><path d="M9 17v13c0 5 4 9 9 12M9 24l7 7"/><path d="M39 17v13c0 5-4 9-9 12M39 24l-7 7"/></svg><h2>Il valore del contatto.</h2><p>Tecniche manuali, spiegate e concordate con te.</p></div>
+    <div class="testo" data-da="0.22" data-a="0.37" data-mda="0.22" data-ma="0.30"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="9"/><circle cx="17" cy="29" r="9"/><circle cx="31" cy="29" r="9"/></svg><h2>La colonna non lavora da sola.</h2><p>Ogni vertebra si muove insieme alle altre.</p></div>
+    <div class="testo scuro-m" data-mda="0.45" data-ma="0.53"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 37C14 25 23 14 37 11C34 23 25 34 11 37Z"/><path d="M15 33L33 15M19 34L35 18M13 29L29 13"/><path d="M6 42l5-5M37 11l5-5"/></svg><h2>Muscoli e fasce.</h2><p>La sostengono in ogni movimento.</p></div>
+    <div class="testo scheda scuro-m" data-da="0.45" data-a="0.60" data-mda="0.61" data-ma="0.69"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="7"/><path d="M10 42c0-8 6-14 14-14s14 6 14 14"/></svg><h2>Oltre il sintomo, la persona.</h2><p>La PNEI ci aiuta a comprendere le connessioni tra corpo e mente.</p></div>
+    <div class="testo scheda" data-da="0.66" data-a="0.81" data-mda="0.76" data-ma="0.84"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11c-5 6-5 16 0 23c5-7 5-17 0-23z"/><path d="M24 34c-7-1-12-7-13-15c7 1 12 6 13 15z"/><path d="M24 34c7-1 12-7 13-15c-7 1-12 6-13 15z"/><path d="M22 34c-7 2-14 0-18-6c5-1 9 0 13 2M26 34c7 2 14 0 18-6c-5-1-9 0-13 2"/><path d="M14 39h20"/></svg><h2>Il tempo per ritrovarti.</h2><p>Ascolto, attenzione e consapevolezza.</p></div>
+    <div class="testo scheda" data-da="0.86" data-a="1.01" data-mda="0.90" data-ma="0.98"><svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-2-4-8-3-8 1c0 4 8 9 8 9s8-5 8-9c0-4-6-5-8-1z"/><path d="M9 17v13c0 5 4 9 9 12M9 24l7 7"/><path d="M39 17v13c0 5-4 9-9 12M39 24l-7 7"/></svg><h2>Il valore del contatto.</h2><p>Tecniche manuali, spiegate e concordate con te.</p></div>
     <div class="scorri">Scorri <span class="freccia" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></div>
   </div>
 </section>
@@ -115,6 +118,16 @@
   </div>
 </section>
 
+<!-- ===================== PAUSA FOTOGRAFICA 1 (7/12) =====================
+     FOTO PROVVISORIA da Unsplash (licenza gratuita): sostituire con una foto vera di Mihaela -->
+<section class="pausa" aria-label="Il trattamento">
+  <div class="pausa-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=1600&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=1600&q=70&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=2400&q=70&auto=format&fit=crop 2400w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="pausa-testo appare">
+    <p class="pausa-frase">Ogni trattamento<br>parte <em>dall'ascolto</em>.</p>
+    <p class="pausa-sotto">Ascolto la tua storia, poi il tuo corpo.</p>
+  </div>
+</section>
+
 <!-- ===================== PATOLOGIE TRATTATE ===================== -->
 <section class="sez" id="patologie">
   <div class="dentro">
@@ -157,8 +170,24 @@
   </div>
 </section>
 
+<!-- ===================== NUMERI (7/12): contano quando entrano nello schermo ===================== -->
+<section class="numeri" aria-label="In breve">
+  <ul class="appare">
+    <li><b><span class="conta dc" data-a="12">12</span></b><span>anni di esperienza</span></li>
+    <li><b><span class="conta" data-a="8">8</span></b><span>studi tra Toscana e Roma</span></li>
+    <li><b><span class="conta" data-a="5" data-dec="1">5,0</span><small>★</small></b><span>su Google</span></li>
+    <li><b><span class="conta" data-a="2">2</span></b><span>lingue: italiano e romeno</span></li>
+  </ul>
+</section>
+
 <!-- ===================== PNEI + MODULO (5/12) ===================== -->
-<section class="sez" id="pnei">
+<section class="sez con-video" id="pnei">
+  <!-- VIDEO PROVVISORIO da Mixkit (licenza gratuita): sostituire con la clip Seedance in stile hero.
+       Il file giusto lo sceglie comune.js (360p su smartphone, 720p su schermi grandi). -->
+  <div class="sfondo-video" aria-hidden="true">
+    <video muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/14781/14781-thumb-720-0.jpg"
+      data-piccolo="https://assets.mixkit.co/videos/14781/14781-360.mp4" data-grande="https://assets.mixkit.co/videos/14781/14781-720.mp4"></video>
+  </div>
   <div class="dentro pnei-griglia">
     <div class="pnei-testo appare">
       <span class="occhiello">Cos'è la PNEI</span>
@@ -235,37 +264,41 @@
 
 <!-- ===================== LA PRIMA VISITA ===================== -->
 <section class="sez" id="visita">
-  <div class="dentro">
-    <div class="testa appare">
-      <span class="occhiello">La prima visita</span>
-      <h2>Cosa guardo durante <em>la prima seduta</em>.</h2>
-      <p class="intro">Non solo la zona che fa male: tutto ciò che può contribuire a mantenere il fastidio.</p>
-    </div>
-    <div class="valuto appare">
-      <div><h3>La tua storia</h3><p>Disturbi, traumi, interventi, ritmo di vita e lavoro.</p></div>
-      <div><h3>Postura</h3><p>Come si distribuisce il carico, in piedi e seduti.</p></div>
-      <div><h3>Movimento</h3><p>Quanto si muovono le articolazioni e dove si bloccano.</p></div>
-      <div><h3>Respiro e diaframma</h3><p>Come respiri, e quanto il diaframma lavora libero.</p></div>
-      <div><h3>Fasce e muscoli</h3><p>Tensioni e catene muscolari collegate al disturbo.</p></div>
-      <div><h3>Stress</h3><p>Sonno, tensione emotiva e segnali di affaticamento.</p></div>
-    </div>
-    <div class="due">
-      <div class="riquadro appare">
-        <h3>Cosa portare</h3>
-        <ul>
-          <li>Esami e referti che hai già: radiografie, risonanze, ecografie</li>
-          <li>L'elenco dei farmaci che prendi</li>
-          <li>Abbigliamento comodo, che ti permetta di muoverti</li>
-        </ul>
+  <div class="dentro visita-griglia">
+    <!-- FOTO PROVVISORIA da Unsplash: sostituire con una foto vera dello studio -->
+    <figure class="visita-foto appare"><img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1400&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1400&q=70&auto=format&fit=crop 1400w" sizes="(max-width:760px) 100vw, 45vw" alt="Le mani di una giovane osteopata valutano collo e spalle della paziente" loading="lazy"></figure>
+    <div class="visita-testo">
+      <div class="testa appare">
+        <span class="occhiello">La prima visita</span>
+        <h2>Cosa guardo durante <em>la prima seduta</em>.</h2>
+        <p class="intro">Non solo la zona che fa male: tutto ciò che può contribuire a mantenere il fastidio.</p>
       </div>
-      <div class="riquadro appare">
-        <h3>Cosa succede dopo</h3>
-        <ul>
-          <li>Ti spiego cosa ho trovato, con parole semplici</li>
-          <li>Ricevi esercizi e consigli da seguire a casa</li>
-          <li>Decidiamo insieme se e quando rivederci</li>
-        </ul>
-      </div>
+      <ol class="passi">
+        <li class="appare"><span class="passo-n">01</span><div><h3>La tua storia</h3><p>Disturbi, traumi, interventi, ritmo di vita e lavoro.</p></div></li>
+        <li class="appare"><span class="passo-n">02</span><div><h3>Postura</h3><p>Come si distribuisce il carico, in piedi e seduti.</p></div></li>
+        <li class="appare"><span class="passo-n">03</span><div><h3>Movimento</h3><p>Quanto si muovono le articolazioni e dove si bloccano.</p></div></li>
+        <li class="appare"><span class="passo-n">04</span><div><h3>Respiro e diaframma</h3><p>Come respiri, e quanto il diaframma lavora libero.</p></div></li>
+        <li class="appare"><span class="passo-n">05</span><div><h3>Fasce e muscoli</h3><p>Tensioni e catene muscolari collegate al disturbo.</p></div></li>
+        <li class="appare"><span class="passo-n">06</span><div><h3>Stress</h3><p>Sonno, tensione emotiva e segnali di affaticamento.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="dentro due leggero">
+    <div class="appare">
+      <h3>Cosa portare</h3>
+      <ul>
+        <li>Esami e referti che hai già: radiografie, risonanze, ecografie</li>
+        <li>L'elenco dei farmaci che prendi</li>
+        <li>Abbigliamento comodo, che ti permetta di muoverti</li>
+      </ul>
+    </div>
+    <div class="appare">
+      <h3>Cosa succede dopo</h3>
+      <ul>
+        <li>Ti spiego cosa ho trovato, con parole semplici</li>
+        <li>Ricevi esercizi e consigli da seguire a casa</li>
+        <li>Decidiamo insieme se e quando rivederci</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -277,24 +310,35 @@
       <span class="occhiello">Recensioni su Google</span>
       <h2>Cosa dicono <em>le persone</em> che ho seguito.</h2>
     </div>
-    <div class="recensioni appare">
-      <figure class="rec"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q>Esperienza davvero positiva! Mi sono rivolta a lei per dei dolori alla spalla e mi sono trovata benissimo. Professionalità, gentilezza e tanta attenzione.</q><figcaption class="chi-rec">Ersilia Vitale<small>Recensione Google</small></figcaption></figure>
-      <figure class="rec"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q>La mia esperienza con Mihaela è stata eccezionale. Trovo in lei la massima professionalità e gentilezza.</q><figcaption class="chi-rec">Angiola Armellini<small>Recensione Google</small></figcaption></figure>
-      <figure class="rec"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q lang="en">Rather than following a standard routine, she adapts the treatment with great precision.</q><p class="trad">Invece di seguire una routine standard, adatta il trattamento con grande precisione.</p><figcaption class="chi-rec">Caroline Ziegler<small>Recensione Google, tradotta dall'inglese</small></figcaption></figure>
-      <figure class="rec"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q>Bravissima professionista, disponibile e cortese, la consiglio vivamente.</q><figcaption class="chi-rec">Monica Mercadante<small>Recensione Google</small></figcaption></figure>
+    <div class="carosello appare" aria-roledescription="carosello" aria-label="Recensioni">
+      <div class="binario" tabindex="0">
+      <figure class="slide" aria-roledescription="recensione" aria-label="1 di 4"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q>Esperienza davvero positiva! Mi sono rivolta a lei per dei dolori alla spalla e mi sono trovata benissimo. Professionalità, gentilezza e tanta attenzione.</q><figcaption class="chi-rec">Ersilia Vitale<small>Recensione Google</small></figcaption></figure>
+      <figure class="slide" aria-roledescription="recensione" aria-label="2 di 4"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q>La mia esperienza con Mihaela è stata eccezionale. Trovo in lei la massima professionalità e gentilezza.</q><figcaption class="chi-rec">Angiola Armellini<small>Recensione Google</small></figcaption></figure>
+      <figure class="slide" aria-roledescription="recensione" aria-label="3 di 4"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q lang="en">Rather than following a standard routine, she adapts the treatment with great precision.</q><p class="trad">Invece di seguire una routine standard, adatta il trattamento con grande precisione.</p><figcaption class="chi-rec">Caroline Ziegler<small>Recensione Google, tradotta dall'inglese</small></figcaption></figure>
+      <figure class="slide" aria-roledescription="recensione" aria-label="4 di 4"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><q>Bravissima professionista, disponibile e cortese, la consiglio vivamente.</q><figcaption class="chi-rec">Monica Mercadante<small>Recensione Google</small></figcaption></figure>
+      </div>
+      <div class="carosello-comandi">
+        <button class="freccia-c" data-dir="-1" aria-label="Recensione precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="puntini"></div>
+        <button class="freccia-c" data-dir="1" aria-label="Recensione successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <div class="altre appare"><a class="btn vuoto" href="https://share.google/zVdOU1INYbpkhNrkd" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a></div>
+    <div class="altre appare"><a class="btn vuoto-chiaro" href="https://share.google/zVdOU1INYbpkhNrkd" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a></div>
   </div>
 </section>
 
 <!-- ===================== STUDI ===================== -->
 <section class="sez" id="sedi">
-  <div class="dentro">
-    <div class="testa appare">
+  <!-- FOTO PROVVISORIA da Unsplash (cipressi in Val d'Orcia) -->
+  <div class="pausa sedi-banner">
+    <div class="pausa-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1549386502-c655236b67cf?w=1600&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1549386502-c655236b67cf?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1549386502-c655236b67cf?w=1600&q=70&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1549386502-c655236b67cf?w=2400&q=70&auto=format&fit=crop 2400w" sizes="100vw" alt="" loading="lazy"></div>
+    <div class="pausa-testo appare">
       <span class="occhiello">Dove ricevo</span>
-      <h2>Studi ad Arezzo, Roma e in provincia di Siena.</h2>
-      <p class="intro">Scegli lo studio più vicino a te quando prenoti. <span class="dc">Giorni e orari di ogni studio sono indicati nella prenotazione online.</span></p>
+      <h2>Otto studi, tra <em>Arezzo, Roma</em> e la provincia di Siena.</h2>
     </div>
+  </div>
+  <div class="dentro">
+    <p class="intro sedi-intro appare">Scegli lo studio più vicino a te quando prenoti. <span class="dc">Giorni e orari di ogni studio sono indicati nella prenotazione online.</span></p>
     <div class="zone">
       <div class="zona appare">
         <h3>Arezzo</h3>
@@ -325,26 +369,19 @@
 
 <!-- ===================== CONTATTI ===================== -->
 <section class="sez" id="contatti">
-  <div class="dentro">
-    <div class="testa centro appare">
+  <div class="dentro contatti-fascia">
+    <div class="appare">
       <span class="occhiello">Contatti</span>
       <h2>Prenota o <em>chiedi informazioni</em>.</h2>
       <p class="intro">Se non rispondo subito sono in seduta: ti richiamo io appena posso.</p>
+      <a class="btn chiaro grande" href="https://tidycal.com/seduta-osteopatica" target="_blank" rel="noopener">Prenota online <span aria-hidden="true">→</span></a>
+      <p class="contatti-nota">Scegli studio, giorno e orario in autonomia.</p>
     </div>
-    <div class="modi">
-      <a class="modo principale appare" href="https://tidycal.com/seduta-osteopatica" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
-        <h3>Prenota online</h3><p>Scegli studio, giorno e orario in autonomia.</p><b>Vai all'agenda →</b></a>
-      <a class="modo appare" href="https://wa.me/393249512234?text=Buongiorno%20Dottoressa%2C%20vorrei%20informazioni%20per%20una%20seduta." target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg></span>
-        <h3>WhatsApp</h3><p>Se preferisci scrivere, o mandarmi un referto.</p><b>324 951 2234</b></a>
-      <a class="modo appare" href="tel:+393249512234">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-        <h3>Telefono</h3><p>Per prenotare o spostare un appuntamento.</p><b>+39 324 951 2234</b></a>
-      <a class="modo appare" href="mailto:info@osteopatiaepnei.it">
-        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span>
-        <h3>Email</h3><p>Per domande che non hanno fretta.</p><b class="dc">info@osteopatiaepnei.it</b></a>
-    </div>
+    <ul class="canali appare">
+      <li><a href="https://wa.me/393249512234?text=Buongiorno%20Dottoressa%2C%20vorrei%20informazioni%20per%20una%20seduta." target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg></span><span><b>WhatsApp</b><small>324 951 2234 · anche per mandare un referto</small></span></a></li>
+      <li><a href="tel:+393249512234"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>Telefono</b><small>+39 324 951 2234</small></span></a></li>
+      <li><a href="mailto:info@osteopatiaepnei.it"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Email</b><small class="dc">info@osteopatiaepnei.it</small></span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -449,6 +486,8 @@
 </dialog>
 
 <script src="hero.js"></script>
+<script src="hero-mobile.js"></script>
+<script src="menu-mobile.js"></script>
 <script src="comune.js"></script>
 </body>
 </html>

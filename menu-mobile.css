@@ -1,0 +1,27 @@
+/* Menu su smartphone (7/12): pulsante ☰ in alto a destra che apre i link del menu.
+   «Prenota» in alto è nascosto su smartphone: resta nella barra in basso (Chiama · WhatsApp · Prenota). */
+.menu-apri{display:none}
+@media (max-aspect-ratio:1/1){
+  header nav .btn{display:none}
+  .menu-apri{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;
+    background:var(--accento);box-shadow:0 6px 18px rgba(58,46,40,.16);transition:transform 150ms var(--ease-out)}
+  .menu-apri:active{transform:scale(.95)}
+  .menu-apri span{grid-area:1/1;display:block;width:20px;height:2px;border-radius:2px;background:#fff;
+    transition:transform 250ms var(--ease-out),opacity 200ms ease}
+  .menu-apri span:nth-child(1){transform:translateY(-6px)}
+  .menu-apri span:nth-child(3){transform:translateY(6px)}
+  header.menu-aperto .menu-apri span:nth-child(1){transform:rotate(45deg)}
+  header.menu-aperto .menu-apri span:nth-child(2){opacity:0}
+  header.menu-aperto .menu-apri span:nth-child(3){transform:rotate(-45deg)}
+
+  /* tendina */
+  header nav{position:fixed;top:72px;left:10px;right:10px;display:flex;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px 22px;border-radius:22px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px rgba(58,46,40,.18);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 220ms ease,transform 260ms var(--ease-out),visibility 0s 260ms}
+  header.menu-aperto nav{opacity:1;visibility:visible;transform:none;transition:opacity 220ms ease,transform 260ms var(--ease-out),visibility 0s}
+  header nav a:not(.btn){display:block;padding:15px 2px;font-family:Fraunces,Georgia,serif;font-size:1.3rem;color:var(--testo);
+    border-bottom:1px solid var(--linea)}
+  header nav a:not(.btn):nth-last-child(2){border-bottom:0}
+  header nav a:not(.btn)::after{content:none}
+}
+@media (prefers-reduced-motion:reduce){header nav,.menu-apri span{transition:none}}
